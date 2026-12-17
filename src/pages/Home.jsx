@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import posts from '../content/posts.js'
 import { CROPS } from '../crops.js'
-import { PHONE_DISPLAY, SLUGS, postPath, wa } from '../site.js'
-import { Chat, Check } from '../components/Icons.jsx'
+import { PHONE_DISPLAY, PHONE_TEL, MAP_URL, MAP_EMBED, SLUGS, postPath, wa } from '../site.js'
+import { Chat, Check, Phone, Pin } from '../components/Icons.jsx'
 import Quote from '../components/Quote.jsx'
 
-const FILTERS = ['all', 'wheat', 'pulses', 'oilseeds', 'millets']
-const inFilter = (c, f) => f === 'all' || c.cat === f || (f === 'wheat' && c.id === 'khapli')
+const FILTERS = ['all', 'wheat', 'pulses', 'oilseeds', 'millets', 'more']
+const inFilter = (c, f) =>
+  f === 'all' || c.cat === f || (f === 'wheat' && c.id === 'khapli') || (f === 'more' && (c.cat === 'cereal' || c.cat === 'veg'))
 
 function Hero({ t }) {
   return (
@@ -44,7 +45,7 @@ function Crops({ lang, t }) {
           <div><h2>{c.title}</h2><p>{c.sub}</p></div>
           <div className="filters" role="group" aria-label={c.title}>
             {FILTERS.map((f) => (
-              <button type="button" key={f} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f === 'all' ? c.all : c.cats[f]}</button>
+              <button type="button" key={f} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f === 'all' ? c.all : f === 'more' ? c.more : c.cats[f]}</button>
             ))}
           </div>
         </div>
@@ -140,6 +141,22 @@ export default function Home({ lang, t }) {
       </section>
 
       <Quote lang={lang} t={t} />
+
+      <section id="location" className="section sand">
+        <div className="wrap location">
+          <div className="location-copy">
+            <h2>{t.location.title}</h2>
+            <p>{t.location.sub}</p>
+            <address>{t.name}<br />{t.address}</address>
+            <div className="actions">
+              <a className="btn btn-primary" href={MAP_URL} target="_blank" rel="noopener noreferrer"><Pin />{t.location.directions}</a>
+              <a className="btn btn-outline" href={`tel:${PHONE_TEL}`}><Phone />{PHONE_DISPLAY}</a>
+            </div>
+            <a className="map-link" href={MAP_URL} target="_blank" rel="noopener noreferrer">{t.location.open}</a>
+          </div>
+          <iframe className="map" title={t.location.mapTitle} src={MAP_EMBED} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+        </div>
+      </section>
 
       <section id="blog" className="section">
         <div className="wrap">

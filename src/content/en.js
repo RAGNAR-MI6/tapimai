@@ -38,7 +38,8 @@ export default {
     title: 'Crops & produce',
     sub: 'From member farms around Daul, Shindkheda and Dhule. Send an enquiry for today’s rate.',
     all: 'All',
-    cats: { special: 'Special crop', wheat: 'Wheat', pulses: 'Pulses', oilseeds: 'Oilseeds', millets: 'Millets' },
+    more: 'Maize & chilli',
+    cats: { special: 'Special crop', wheat: 'Wheat', pulses: 'Pulses', oilseeds: 'Oilseeds', millets: 'Millets', cereal: 'Maize', veg: 'Chilli' },
     enquiry: 'Hello Tapimai FPC, please share the rate for',
     items: {
       khapli: 'Heritage emmer wheat, raw or machine-cleaned.',
@@ -49,6 +50,9 @@ export default {
       lokwan: 'Golden wheat for chakki atta.',
       bajra: 'Sieved pearl millet for flour and retail packing.',
       jowar: 'White sorghum for bhakri flour.',
+      kabuli: 'Large Kabuli chickpea for wholesale and retail packing.',
+      maize: 'Maize (corn) for feed, starch and flour units.',
+      greenchilli: 'Green chilli for wholesale buyers and processors.',
     },
   },
   plant: {
@@ -79,5 +83,6 @@ export default {
   },
   blog: { title: 'Knowledge blog', read: 'Read article', back: 'All articles', ask: 'Have a question about this? Ask us on WhatsApp.' },
   footer: { links: 'Quick links', contact: 'Contact', map: 'Open in Google Maps', rights: 'All rights reserved.' },
+  location: { title: 'Visit our plant', sub: 'Come to Daul, or get directions from wherever you are.', directions: 'Get directions', open: 'Open in Google Maps', mapTitle: 'Map showing the Tapimai FPC plant at Daul, Shindkheda' },
   notFound: { title: 'This page does not exist', body: 'The address may be mistyped, or the page has moved.', back: 'Go to the home page' },
 }
