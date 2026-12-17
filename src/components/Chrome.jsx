@@ -26,7 +26,7 @@ export function Header({ lang, t, route }) {
       <div className="navbar">
         <div className="wrap navbar-row">
           <a className="brand" href={base}>
-            <img src="/images/logo.png" alt="" width="56" height="56" />
+            <img src="/images/logo.webp" alt="" width="56" height="56" />
             <span><strong>{t.short}</strong><small>{t.place}</small></span>
           </a>
           <nav id="main-nav" className={`mainnav${open ? ' is-open' : ''}`} aria-label={t.nav.menu}>
@@ -49,7 +49,7 @@ export function Footer({ lang, t }) {
       <div className="wrap footer-grid">
         <div>
           <div className="footer-brand">
-            <img src="/images/logo.png" alt={`${t.short} logo`} width="88" height="88" loading="lazy" />
+            <img src="/images/logo.webp" alt={`${t.short} logo`} width="88" height="88" loading="lazy" />
             <strong>{t.name}</strong>
           </div>
           <p className="footer-tagline">{t.tagline}</p>
